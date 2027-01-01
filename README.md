@@ -28,8 +28,8 @@ src/
 - **Cache in the repository.** Question details are cached in Redis for 15 minutes and
   dropped when the question changes. Use cases don't know the cache exists.
 
-The domain does use one NestJS import, `@Injectable()`, a deliberate trade-off to avoid
-wiring every use case by hand.
+The domain is not fully framework-free: use cases use NestJS's `@Injectable()`, a trade-off
+to avoid wiring each one by hand.
 
 ## Stack
 
