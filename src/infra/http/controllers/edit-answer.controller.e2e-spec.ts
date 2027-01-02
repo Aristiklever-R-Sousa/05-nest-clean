@@ -94,7 +94,7 @@ describe('Edit Answer (e2e)', () => {
 
         const attachmentsOnDatabase = await prisma.attachment.findMany({
             where: {
-                questionId: answerOnDatabase?.id
+                answerId: answerOnDatabase?.id
             }
         })
 
@@ -105,7 +105,7 @@ describe('Edit Answer (e2e)', () => {
                     id: attachment1.id.toString(),
                 }),
                 expect.objectContaining({
-                    id: attachment2.id.toString(),
+                    id: attachment3.id.toString(),
                 }),
             ])
         )

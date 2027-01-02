@@ -71,7 +71,7 @@ describe('Answer Question (e2e)', () => {
 
         const attachmentsOnDatabase = await prisma.attachment.findMany({
             where: {
-                questionId: answerOnDatabase?.id
+                answerId: answerOnDatabase?.id
             }
         })
 

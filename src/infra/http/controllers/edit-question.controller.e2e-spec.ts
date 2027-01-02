@@ -100,7 +100,7 @@ describe('Edit Question (e2e)', () => {
                     id: attachment1.id.toString(),
                 }),
                 expect.objectContaining({
-                    id: attachment2.id.toString(),
+                    id: attachment3.id.toString(),
                 }),
             ])
         )

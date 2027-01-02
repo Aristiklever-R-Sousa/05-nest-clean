@@ -1,5 +1,3 @@
-import { UniqueEntityId } from '@/core/entities/unique-entity-id'
-import { Slug } from '@/domain/forum/enterprise/entities/value-objects/slug'
 import { AppModule } from '@/infra/app.module'
 import { DatabaseModule } from '@/infra/database/database.module'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
@@ -7,10 +5,7 @@ import { INestApplication } from '@nestjs/common'
 import { JwtService } from '@nestjs/jwt'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
-import { AttachmentFactory } from 'test/factories/make-attachment'
 import { NotificationFactory } from 'test/factories/make-notification'
-import { QuestionFactory } from 'test/factories/make-question'
-import { QuestionAttachmentFactory } from 'test/factories/make-question-attachments'
 import { StudentFactory } from 'test/factories/make-student'
 
 describe('Read notification (E2E)', () => {
@@ -45,21 +40,21 @@ describe('Read notification (E2E)', () => {
             recipientId: user.id,
         })
 
-        const notificationId = notification.id
+        const notificationId = notification.id.toString()
 
         const response = await request(app.getHttpServer())
-            .get('/questions/question-01')
+            .patch(`/notifications/${notificationId}/read`)
             .set('Authorization', `Bearer ${accessToken}`)
             .send()
 
         expect(response.statusCode).toBe(204)
 
-        const notificationOnDatabase = await prisma.notiication.findFirst({
+        const notificationOnDatabase = await prisma.notification.findUnique({
             where: {
-                recipientId: user.id.toString()
+                id: notificationId
             }
         })
 
-        expect(notificationOnDatabase).not.toBeNull()
+        expect(notificationOnDatabase?.readAt).toBeInstanceOf(Date)
     })
 })
