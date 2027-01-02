@@ -107,9 +107,8 @@ Every route needs a Bearer token, except creating an account and logging in.
 
 ```bash
 pnpm test        # unit tests, no database needed
-pnpm test:e2e    # needs PostgreSQL and Redis running
+pnpm test:e2e    # needs the .env file, PostgreSQL and Redis; clears the Redis database
 ```
 
-All 51 unit tests pass. The e2e suite is being fixed: 14 of 25 tests pass. Test files
-currently share one database schema, some fixtures are incomplete, and the upload test needs
-real R2 credentials.
+All 51 unit tests and 25 e2e tests pass. Each e2e file runs in its own database schema, and
+uploads use a fake storage, so no R2 credentials are needed.
